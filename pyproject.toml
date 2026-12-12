@@ -1,0 +1,32 @@
+[project]
+name = "artificiam-api"
+version = "1.0.0"
+description = "Artificiam back-office and public API"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "unit: isolated tests of a single class or function, no I/O",
+    "integration: tests of collaborating components against a real database session",
+    "e2e: full HTTP flows through the FastAPI application",
+    "regression: guards against previously fixed bugs and agreed conventions",
+    "acceptance: business acceptance criteria (UAT) written as Given/When/Then",
+]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/cli.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

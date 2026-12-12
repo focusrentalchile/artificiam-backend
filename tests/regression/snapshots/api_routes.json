@@ -1,0 +1,86 @@
+{
+  "/api/v1/auth/login": [
+    "POST"
+  ],
+  "/api/v1/auth/me": [
+    "GET"
+  ],
+  "/api/v1/contact-requests": [
+    "GET",
+    "POST"
+  ],
+  "/api/v1/contact-requests/{contact_request_id}": [
+    "DELETE",
+    "GET",
+    "PATCH"
+  ],
+  "/api/v1/dashboard/summary": [
+    "GET"
+  ],
+  "/api/v1/legal-documents": [
+    "GET"
+  ],
+  "/api/v1/legal-documents/{code}": [
+    "GET",
+    "PUT"
+  ],
+  "/api/v1/posts": [
+    "GET",
+    "POST"
+  ],
+  "/api/v1/posts/{post_id}": [
+    "DELETE",
+    "GET",
+    "PUT"
+  ],
+  "/api/v1/products": [
+    "GET",
+    "POST"
+  ],
+  "/api/v1/products/{product_id}": [
+    "DELETE",
+    "GET",
+    "PATCH"
+  ],
+  "/api/v1/public/legal-documents/{code}": [
+    "GET"
+  ],
+  "/api/v1/public/posts": [
+    "GET"
+  ],
+  "/api/v1/public/posts/{slug}": [
+    "GET"
+  ],
+  "/api/v1/public/products": [
+    "GET"
+  ],
+  "/api/v1/public/products/{slug}": [
+    "GET"
+  ],
+  "/api/v1/public/social-links": [
+    "GET"
+  ],
+  "/api/v1/roles": [
+    "GET"
+  ],
+  "/api/v1/social-links": [
+    "GET",
+    "POST"
+  ],
+  "/api/v1/social-links/{social_link_id}": [
+    "DELETE",
+    "PUT"
+  ],
+  "/api/v1/users": [
+    "GET",
+    "POST"
+  ],
+  "/api/v1/users/{user_id}": [
+    "DELETE",
+    "GET",
+    "PATCH"
+  ],
+  "/health": [
+    "GET"
+  ]
+}
