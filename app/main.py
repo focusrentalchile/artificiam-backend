@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.api.error_handlers import register_error_handlers
 from app.api.v1.router import api_router
 from app.core.config import Settings, get_settings
+from app.core.cors import cors_origins_for
 from app.db.session import build_engine, build_session_factory
 from app.services.contact_notifier import ContactNotifier, build_contact_notifier
 
@@ -31,7 +32,7 @@ def create_app(
 
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=settings.cors_origins,
+        allow_origins=cors_origins_for(settings.environment),
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],

@@ -5,6 +5,12 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    """Runtime settings.
+
+    `.env` holds secrets and infrastructure only (DB, JWT, SMTP, bootstrap admin).
+    Application policy (CORS) lives in `app/core/cors.py`.
+    """
+
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     app_name: str = "Artificiam API"
@@ -21,13 +27,6 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 60
     bcrypt_rounds: int = 12
 
-    cors_origins: list[str] = [
-        "http://localhost:5173",
-        "http://localhost:5174",
-        "https://artificiam-frontend.web.app",
-    ]
-
-    # Outgoing mail for contact form notifications. Without SMTP_HOST nothing is sent (only logged).
     smtp_host: str | None = None
     smtp_port: int = 587
     smtp_username: str | None = None

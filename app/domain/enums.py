@@ -1,6 +1,12 @@
 from enum import StrEnum
 
 
+class AppEnvironment(StrEnum):
+    DEVELOPMENT = "development"
+    TEST = "test"
+    PRODUCTION = "production"
+
+
 class RoleCode(StrEnum):
     ADMIN = "admin"
     EDITOR = "editor"
