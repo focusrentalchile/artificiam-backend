@@ -119,8 +119,8 @@ def _html_body(notice: ContactRequestNotice) -> str:
       <td align="center">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e8e2f4;">
           <tr>
-            <td style="background:linear-gradient(135deg,#110929 0%,#221457 55%,#432cb4 100%);padding:28px 32px;text-align:center;">
-              <img src="{_LOGO_URL}" alt="Artificiam" width="168" style="display:inline-block;max-width:168px;height:auto;border:0;">
+            <td style="background:#ffffff;padding:28px 32px 20px;text-align:center;border-bottom:1px solid #ece8f6;">
+              <img src="{_LOGO_URL}" alt="Artificiam" width="180" style="display:inline-block;max-width:180px;height:auto;border:0;">
             </td>
           </tr>
           <tr>
