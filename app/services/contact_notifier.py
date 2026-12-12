@@ -56,7 +56,7 @@ class ContactNotifier(Protocol):
 def _consent_label(notice: ContactRequestNotice) -> str:
     consent_at = notice.privacy_consent_at
     if consent_at:
-        return f"Sí ({consent_at:%Y-%m-%d %H:%M} UTC)"
+        return f"Sí ({consent_at:%d-%m-%Y %H:%M} UTC)"
     return "No"
 
 

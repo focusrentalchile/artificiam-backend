@@ -96,7 +96,7 @@ def test_email_lists_every_field_and_replies_to_the_visitor():
     assert "María González" in email["Subject"]
     plain = _plain_part(email)
     html = _html_part(email)
-    for expected in ("Empresa: —", "+56 9 1111 2222", "Recibimos pedidos por WhatsApp.", "Sí ("):
+    for expected in ("Empresa: —", "+56 9 1111 2222", "Recibimos pedidos por WhatsApp.", "Sí (07-12-2026 04:30 UTC)"):
         assert expected in plain
     assert 'cid:artificiam-logo' in html
     assert "Artificiam" in html
