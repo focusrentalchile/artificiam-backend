@@ -98,10 +98,11 @@ def test_email_lists_every_field_and_replies_to_the_visitor():
     html = _html_part(email)
     for expected in ("Empresa: —", "+56 9 1111 2222", "Recibimos pedidos por WhatsApp.", "Sí ("):
         assert expected in plain
-    assert 'https://artificiam.com/artificiam-logo-claro.png' in html
+    assert 'cid:artificiam-logo' in html
     assert "Artificiam" in html
     assert "maria@ferreteria.cl" in html
     assert "Recibimos pedidos por WhatsApp." in html
+    assert any(part.get_content_type() == "image/png" for part in email.walk())
     
 
 def test_smtp_notifier_sends_with_starttls_and_login():

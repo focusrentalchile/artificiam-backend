@@ -10,6 +10,7 @@ from datetime import datetime
 from email.message import EmailMessage
 from email.utils import formataddr
 from html import escape
+from importlib import resources
 from typing import Protocol
 
 from app.core.config import Settings
@@ -17,7 +18,8 @@ from app.models import ContactRequest
 
 logger = logging.getLogger(__name__)
 
-_LOGO_URL = "https://artificiam.com/artificiam-logo-claro.png"
+_LOGO_CID = "artificiam-logo"
+_LOGO_RESOURCE = "email-header-logo.png"
 
 
 @dataclass(frozen=True)
@@ -119,8 +121,8 @@ def _html_body(notice: ContactRequestNotice) -> str:
       <td align="center">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e8e2f4;">
           <tr>
-            <td style="background:#ffffff;padding:28px 32px 20px;text-align:center;border-bottom:1px solid #ece8f6;">
-              <img src="{_LOGO_URL}" alt="Artificiam" width="180" style="display:inline-block;max-width:180px;height:auto;border:0;">
+            <td style="padding:0;background:#1a1038;text-align:center;">
+              <img src="cid:{_LOGO_CID}" alt="Artificiam" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;">
             </td>
           </tr>
           <tr>
@@ -168,6 +170,15 @@ def build_notification_email(
     message["Reply-To"] = formataddr((notice.full_name, notice.email))
     message.set_content(_plain_text_body(notice))
     message.add_alternative(_html_body(notice), subtype="html")
+    html_part = message.get_payload()[-1]
+    logo = resources.files("app.assets.email").joinpath(_LOGO_RESOURCE).read_bytes()
+    html_part.add_related(
+        logo,
+        maintype="image",
+        subtype="png",
+        cid=_LOGO_CID,
+        filename=_LOGO_RESOURCE,
+    )
     return message
 
 
