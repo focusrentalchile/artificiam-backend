@@ -19,6 +19,8 @@ _PRODUCTION_ORIGINS: tuple[str, ...] = (
     "https://artificiam.com",
     "https://www.artificiam.com",
     "https://artificiam-frontend.web.app",
+    "https://admin.artificiam.com",
+    "https://artificiam-admin.web.app",
 )
 
 _CORS_BY_ENVIRONMENT: dict[AppEnvironment, tuple[str, ...]] = {

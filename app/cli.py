@@ -1,11 +1,15 @@
 """Management commands.
 
-python -m app.cli init-db        create tables (InnoDB) and seed roles, legal documents and admin
-python -m app.cli seed           seed default data only
-python -m app.cli export-schema  regenerate database/schema.sql from the models
+python -m app.cli init-db         create tables (legacy) and seed
+python -m app.cli migrate         alembic upgrade head (+ seed)
+python -m app.cli migrate-stamp   mark DB as current without running DDL
+python -m app.cli seed            seed default data only
+python -m app.cli export-schema   regenerate database/schema.sql from the models
 """
 
 import argparse
+import subprocess
+import sys
 from pathlib import Path
 
 from sqlalchemy import create_engine, text
@@ -19,6 +23,7 @@ from app.db.seed import seed_database
 from app.db.session import build_engine, build_session_factory
 
 SCHEMA_PATH = Path(__file__).resolve().parent.parent / "database" / "schema.sql"
+BACKEND_ROOT = Path(__file__).resolve().parent.parent
 
 
 def create_database_if_missing() -> None:
@@ -36,14 +41,38 @@ def create_database_if_missing() -> None:
     server_engine.dispose()
 
 
+def _alembic(*args: str) -> None:
+    cmd = [sys.executable, "-m", "alembic", *args]
+    completed = subprocess.run(cmd, cwd=BACKEND_ROOT, check=False)
+    if completed.returncode != 0:
+        raise SystemExit(completed.returncode)
+
+
 def init_db() -> None:
+    """Legacy bootstrap: create_all + seed. Prefer `migrate` going forward."""
     create_database_if_missing()
     settings = get_settings()
     engine = build_engine(settings)
     Base.metadata.create_all(engine)
     with build_session_factory(engine)() as session:
         seed_database(session, settings)
-    print("Database ready.")
+    _alembic("stamp", "head")
+    print("Database ready (tables + seed + alembic stamped).")
+
+
+def migrate() -> None:
+    create_database_if_missing()
+    _alembic("upgrade", "head")
+    settings = get_settings()
+    with build_session_factory(build_engine(settings))() as session:
+        seed_database(session, settings)
+    print("Migrations applied and seed ensured.")
+
+
+def migrate_stamp() -> None:
+    """For DBs already created with init-db: record current revision without DDL."""
+    _alembic("stamp", "head")
+    print("Alembic stamped at head.")
 
 
 def seed() -> None:
@@ -59,7 +88,13 @@ def export_schema() -> None:
     print(f"Schema written to {SCHEMA_PATH}")
 
 
-COMMANDS = {"init-db": init_db, "seed": seed, "export-schema": export_schema}
+COMMANDS = {
+    "init-db": init_db,
+    "migrate": migrate,
+    "migrate-stamp": migrate_stamp,
+    "seed": seed,
+    "export-schema": export_schema,
+}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Artificiam API management")
