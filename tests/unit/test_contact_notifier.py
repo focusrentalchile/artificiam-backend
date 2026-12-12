@@ -1,5 +1,6 @@
 import smtplib
 from datetime import datetime
+from email.message import EmailMessage
 
 import pytest
 
@@ -73,16 +74,35 @@ def test_default_recipients_are_the_three_team_inboxes():
     assert Settings(_env_file=None).contact_notification_recipients == RECIPIENTS
 
 
+def _html_part(email: EmailMessage) -> str:
+    for part in email.walk():
+        if part.get_content_type() == "text/html":
+            return part.get_content()
+    raise AssertionError("missing html part")
+
+
+def _plain_part(email: EmailMessage) -> str:
+    for part in email.walk():
+        if part.get_content_type() == "text/plain":
+            return part.get_content()
+    raise AssertionError("missing plain part")
+
+
 def test_email_lists_every_field_and_replies_to_the_visitor():
     email = build_notification_email(notice, "Artificiam <no-reply@artificiam.com>", RECIPIENTS)
 
     assert email["To"] == ", ".join(RECIPIENTS)
     assert email["Reply-To"].addresses[0].addr_spec == "maria@ferreteria.cl"
     assert "María González" in email["Subject"]
-    body = email.get_content()
+    plain = _plain_part(email)
+    html = _html_part(email)
     for expected in ("Empresa: —", "+56 9 1111 2222", "Recibimos pedidos por WhatsApp.", "Sí ("):
-        assert expected in body
-
+        assert expected in plain
+    assert 'https://artificiam.com/artificiam-logo-claro.png' in html
+    assert "Artificiam" in html
+    assert "maria@ferreteria.cl" in html
+    assert "Recibimos pedidos por WhatsApp." in html
+    
 
 def test_smtp_notifier_sends_with_starttls_and_login():
     SmtpContactNotifier(smtp_settings()).notify(notice)
