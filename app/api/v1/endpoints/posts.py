@@ -1,10 +1,11 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, File, UploadFile, status
 
 from app.api.deps import PaginationDep, StaffUser, get_post_service
 from app.schemas.common import Page
 from app.schemas.post import PostCreate, PostRead, PostUpdate
+from app.services.media_storage import save_post_cover
 from app.services.post_service import PostService
 
 router = APIRouter(prefix="/posts", tags=["posts"])
@@ -16,6 +17,12 @@ def list_posts(
     _: StaffUser, service: PostServiceDep, pagination: PaginationDep, search: str | None = None
 ):
     return service.list(search, pagination.page, pagination.page_size)
+
+
+@router.post("/cover-image")
+async def upload_cover_image(_: StaffUser, file: UploadFile = File(...)) -> dict[str, str]:
+    url = await save_post_cover(file)
+    return {"url": url}
 
 
 @router.post("", response_model=PostRead, status_code=status.HTTP_201_CREATED)

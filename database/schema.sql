@@ -121,6 +121,7 @@ CREATE TABLE posts (
 	title VARCHAR(200) NOT NULL COMMENT 'Headline of the post', 
 	slug VARCHAR(220) NOT NULL COMMENT 'Unique URL-friendly identifier of the post, generated from the title', 
 	body MEDIUMTEXT NOT NULL COMMENT 'Sanitized HTML content written in the rich text editor', 
+	cover_image_url VARCHAR(500) COMMENT 'Public URL of the post cover image', 
 	keywords VARCHAR(500) NOT NULL COMMENT 'Comma-separated SEO keywords of the post' DEFAULT '', 
 	created_at DATETIME NOT NULL COMMENT 'Date and time when the record was created' DEFAULT CURRENT_TIMESTAMP, 
 	updated_at DATETIME NOT NULL COMMENT 'Date and time when the record was last modified' DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, 

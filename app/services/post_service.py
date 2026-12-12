@@ -49,6 +49,7 @@ class PostService:
             slug=generate_unique_slug(data.title, self._uow.posts.slug_exists, 220),
             body=data.body,
             keywords=data.keywords,
+            cover_image_url=data.cover_image_url,
         )
         self._uow.posts.add(post)
         self._uow.commit()
@@ -65,6 +66,7 @@ class PostService:
         post.title = data.title
         post.body = data.body
         post.keywords = data.keywords
+        post.cover_image_url = data.cover_image_url
         self._uow.commit()
         self._uow.session.refresh(post)
         return post

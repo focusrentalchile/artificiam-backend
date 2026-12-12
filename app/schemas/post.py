@@ -18,6 +18,7 @@ def normalize_keywords(value: str) -> str:
 class PostWrite(BaseModel):
     title: str = Field(min_length=3, max_length=200)
     body: str = Field(min_length=1)
+    cover_image_url: str | None = Field(default=None, max_length=500)
     keywords: str = Field(default="", max_length=500)
 
     @field_validator("title")
@@ -32,6 +33,16 @@ class PostWrite(BaseModel):
         if not html_to_text(cleaned):
             raise ValueError("Content cannot be empty")
         return cleaned
+
+    @field_validator("cover_image_url", mode="before")
+    @classmethod
+    def clean_cover(cls, value: object) -> object:
+        if value is None:
+            return None
+        if isinstance(value, str):
+            cleaned = value.strip()
+            return cleaned or None
+        return value
 
     @field_validator("keywords")
     @classmethod
@@ -57,6 +68,7 @@ class PostRead(ORMModel):
     title: str
     slug: str
     body: str
+    cover_image_url: str | None
     keywords: str
     created_at: datetime
     updated_at: datetime
@@ -67,6 +79,7 @@ class PublicPostRead(ORMModel):
     title: str
     slug: str
     body: str
+    cover_image_url: str | None
     keywords: str
     created_at: datetime
 

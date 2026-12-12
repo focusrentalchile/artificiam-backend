@@ -1,4 +1,7 @@
+from pathlib import Path
+
 from fastapi import FastAPI, Request
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse
 from sqlalchemy.orm import Session, sessionmaker
@@ -53,8 +56,12 @@ def create_app(
     def health() -> dict[str, str]:
         return {"status": "ok", "environment": settings.environment}
 
+    media_dir = Path(__file__).resolve().parent.parent / "media"
+    media_dir.mkdir(parents=True, exist_ok=True)
+    app.mount("/media", StaticFiles(directory=media_dir), name="media")
     app.include_router(api_router, prefix=settings.api_prefix)
     return app
 
 
 app = create_app()
+

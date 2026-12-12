@@ -36,6 +36,11 @@ class Post(TimestampMixin, Base):
     body: Mapped[str] = mapped_column(
         LongText, nullable=False, comment="Sanitized HTML content written in the rich text editor"
     )
+    cover_image_url: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True,
+        comment="Public URL of the post cover image",
+    )
     keywords: Mapped[str] = mapped_column(
         String(500),
         nullable=False,
@@ -45,3 +50,4 @@ class Post(TimestampMixin, Base):
     )
 
     author: Mapped["User"] = relationship(lazy="joined")
+
