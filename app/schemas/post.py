@@ -20,6 +20,8 @@ class PostWrite(BaseModel):
     body: str = Field(min_length=1)
     cover_image_url: str | None = Field(default=None, max_length=500)
     keywords: str = Field(default="", max_length=500)
+    meta_title: str | None = Field(default=None, max_length=200)
+    meta_description: str | None = Field(default=None, max_length=320)
 
     @field_validator("title")
     @classmethod
@@ -49,6 +51,16 @@ class PostWrite(BaseModel):
     def clean_keywords(cls, value: str) -> str:
         return normalize_keywords(value)
 
+    @field_validator("meta_title", "meta_description", mode="before")
+    @classmethod
+    def clean_meta(cls, value: object) -> object:
+        if value is None:
+            return None
+        if isinstance(value, str):
+            cleaned = value.strip()
+            return cleaned or None
+        return value
+
 
 class PostCreate(PostWrite):
     pass
@@ -70,6 +82,8 @@ class PostRead(ORMModel):
     body: str
     cover_image_url: str | None
     keywords: str
+    meta_title: str | None = None
+    meta_description: str | None = None
     created_at: datetime
     updated_at: datetime
     author: PostAuthorRead
@@ -81,6 +95,8 @@ class PublicPostRead(ORMModel):
     body: str
     cover_image_url: str | None
     keywords: str
+    meta_title: str | None = None
+    meta_description: str | None = None
     created_at: datetime
 
     @computed_field

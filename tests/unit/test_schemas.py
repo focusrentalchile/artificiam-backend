@@ -45,3 +45,25 @@ def test_contact_request_rejects_invalid_input(overrides):
 def test_contact_request_requires_the_consent_field():
     with pytest.raises(ValidationError):
         ContactRequestCreate(full_name="Ana", email="ana@example.com", message="Hola equipo")
+
+
+def test_post_write_accepts_optional_meta_fields():
+    from app.schemas.post import PostCreate
+
+    post = PostCreate(
+        title="IA para pymes",
+        body="<p>Contenido suficiente</p>",
+        keywords="ia, pymes",
+        meta_title="  Título SEO  ",
+        meta_description="  Descripción SEO  ",
+    )
+    assert post.meta_title == "Título SEO"
+    assert post.meta_description == "Descripción SEO"
+
+
+def test_post_write_blank_meta_becomes_none():
+    from app.schemas.post import PostCreate
+
+    post = PostCreate(title="IA para pymes", body="<p>Contenido suficiente</p>", meta_title="  ", meta_description="")
+    assert post.meta_title is None
+    assert post.meta_description is None

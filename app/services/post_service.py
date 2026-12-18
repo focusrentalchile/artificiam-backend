@@ -1,16 +1,20 @@
 from __future__ import annotations
 
+from app.core.config import get_settings
 from app.core.exceptions import NotFoundError
 from app.models import Post
 from app.repositories.unit_of_work import SqlAlchemyUnitOfWork
 from app.schemas.common import Page
 from app.schemas.post import PostCreate, PostRead, PostUpdate, PublicPostRead
+from app.services.indexnow import IndexNowNotifier, blog_post_url
 from app.services.slug_generator import generate_unique_slug
 
 
 class PostService:
     def __init__(self, uow: SqlAlchemyUnitOfWork) -> None:
         self._uow = uow
+        self._settings = get_settings()
+        self._indexnow = IndexNowNotifier(self._settings)
 
     def list(self, search: str | None, page: int, page_size: int) -> Page[PostRead]:
         items, total = self._uow.posts.search(search, page, page_size)
@@ -50,9 +54,12 @@ class PostService:
             body=data.body,
             keywords=data.keywords,
             cover_image_url=data.cover_image_url,
+            meta_title=data.meta_title,
+            meta_description=data.meta_description,
         )
         self._uow.posts.add(post)
         self._uow.commit()
+        self._indexnow.notify_urls([blog_post_url(self._settings, post.slug)])
         return post
 
     def update(self, post_id: int, data: PostUpdate) -> Post:
@@ -67,8 +74,11 @@ class PostService:
         post.body = data.body
         post.keywords = data.keywords
         post.cover_image_url = data.cover_image_url
+        post.meta_title = data.meta_title
+        post.meta_description = data.meta_description
         self._uow.commit()
         self._uow.session.refresh(post)
+        self._indexnow.notify_urls([blog_post_url(self._settings, post.slug)])
         return post
 
     def delete(self, post_id: int) -> None:

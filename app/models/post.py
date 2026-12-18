@@ -48,6 +48,16 @@ class Post(TimestampMixin, Base):
         server_default="",
         comment="Comma-separated SEO keywords of the post",
     )
+    meta_title: Mapped[str | None] = mapped_column(
+        String(200),
+        nullable=True,
+        comment="Optional SEO title override for the public post page",
+    )
+    meta_description: Mapped[str | None] = mapped_column(
+        String(320),
+        nullable=True,
+        comment="Optional SEO meta description for the public post page",
+    )
 
     author: Mapped["User"] = relationship(lazy="joined")
 

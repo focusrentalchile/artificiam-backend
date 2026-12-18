@@ -44,6 +44,10 @@ class Settings(BaseSettings):
     first_admin_password: str = "ChangeMe123!"
     first_admin_full_name: str = "Artificiam Admin"
 
+    public_site_url: str = "https://artificiam.com"
+    indexnow_key: str = "725c3c61dc074dae966be816488f2423"
+    indexnow_endpoint: str = "https://api.indexnow.org/indexnow"
+
 
 @lru_cache
 def get_settings() -> Settings:
