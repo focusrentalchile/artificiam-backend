@@ -6,8 +6,15 @@ import nh3
 ALLOWED_TAGS = {
     "p", "br", "h1", "h2", "h3", "h4", "strong", "b", "em", "i", "u", "s",
     "a", "ul", "ol", "li", "blockquote", "pre", "code", "span", "sub", "sup",
+    "table", "thead", "tbody", "tfoot", "tr", "th", "td", "caption", "colgroup", "col",
 }  # fmt: skip
-ALLOWED_ATTRIBUTES = {"*": {"style"}, "a": {"href", "title", "target"}}
+ALLOWED_ATTRIBUTES = {
+    "*": {"style"},
+    "a": {"href", "title", "target"},
+    "th": {"colspan", "rowspan", "scope"},
+    "td": {"colspan", "rowspan"},
+    "col": {"span"},
+}
 ALLOWED_STYLE_PROPERTIES = {"color", "background-color", "font-size", "text-align"}
 ALLOWED_URL_SCHEMES = {"http", "https", "mailto", "tel"}
 

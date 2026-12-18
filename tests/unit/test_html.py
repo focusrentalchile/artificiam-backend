@@ -28,6 +28,14 @@ def test_sanitize_html_keeps_editor_formatting():
     assert sanitize_html(html) == html
 
 
+def test_sanitize_html_keeps_tables():
+    html = (
+        "<table><thead><tr><th>Tarea</th><th>Minutos</th></tr></thead>"
+        "<tbody><tr><td>Copiar solicitudes</td><td>3</td></tr></tbody></table>"
+    )
+    assert sanitize_html(html) == html
+
+
 def test_html_to_text_separates_blocks_and_decodes_entities():
     assert html_to_text("<h2>Uno</h2><p>Dos &amp; tres<br>cuatro</p>") == "Uno Dos & tres cuatro"
 
